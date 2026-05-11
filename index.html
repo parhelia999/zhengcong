@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多轮对话助手 - LLM Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>多轮对话助手</h2>
+                <p class="subtitle">基于通义千问 qwen3.6-plus</p>
+            </div>
+
+            <div class="sidebar-section">
+                <label for="apiKey">API Key</label>
+                <div class="api-key-wrapper">
+                    <input type="password" id="apiKey" placeholder="输入阿里云百炼 API Key" autocomplete="off">
+                    <button id="toggleKey" class="icon-btn" title="显示/隐藏">&#128065;</button>
+                </div>
+                <p class="hint">Key 仅保存在浏览器内存中，不会上传</p>
+            </div>
+
+            <div class="sidebar-section">
+                <label>系统提示词（可选）</label>
+                <textarea id="systemPrompt" rows="3" placeholder="设定助手角色，例如：你是一个专业的编程助手..."></textarea>
+            </div>
+
+            <div class="sidebar-actions">
+                <button id="clearBtn" class="btn btn-outline">清空对话</button>
+            </div>
+
+            <div class="sidebar-footer">
+                <p>使用说明：填写 API Key → 输入问题 → 点击发送</p>
+            </div>
+        </aside>
+
+        <!-- 聊天区域 -->
+        <main class="chat-area">
+            <div class="chat-header">
+                <h3>对话</h3>
+                <span id="statusBadge" class="badge">就绪</span>
+            </div>
+
+            <div id="chatMessages" class="chat-messages">
+                <div class="welcome-msg">
+                    <div class="welcome-icon">&#129302;</div>
+                    <h4>欢迎使用多轮对话助手</h4>
+                    <p>请在左侧填写 API Key 后开始对话。支持连续多轮对话，助手会记住上下文。</p>
+                </div>
+            </div>
+
+            <div id="loadingIndicator" class="loading-indicator hidden">
+                <div class="typing-dots">
+                    <span></span><span></span><span></span>
+                </div>
+                <span>正在生成回复...</span>
+            </div>
+
+            <div id="errorMsg" class="error-msg hidden"></div>
+
+            <div class="chat-input-area">
+                <textarea id="userInput" rows="1" placeholder="输入你的问题..." disabled></textarea>
+                <button id="sendBtn" class="btn btn-primary" disabled>发送</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
